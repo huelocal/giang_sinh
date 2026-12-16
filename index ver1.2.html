@@ -29,8 +29,6 @@
             text-shadow: 0 0 10px #FFD700;
         }
 
-        .guide { color: #ccc; font-size: 13px; margin-bottom: 20px; text-shadow: 0 2px 4px black;}
-
         button {
             pointer-events: auto; cursor: pointer;
             background: linear-gradient(to bottom, #D32F2F, #8B0000); 
@@ -56,9 +54,6 @@
     <div id="error-log"></div>
     <div id="ui-layer">
         <div id="status" class="badge">🎄 Giang Sinh An Lanh 🎄</div>
-        <div class="guide">
-            🖐 <b>Xòe:</b> Bung Quà & Đèn &nbsp;|&nbsp; 👌 <b>Pinch:</b> Xem ảnh &nbsp;|&nbsp; ✊ <b>Nắm:</b> Thu cây &nbsp;|&nbsp; 🤟 <b>3 ngón:</b> I Love You &nbsp;|&nbsp; ↔️ <b>Lệch Trái/Phải:</b> Quay liên tục
-        </div>
         <button id="btnStart" onclick="startSystem()">BẮT ĐẦU</button>
     </div>
 
@@ -455,7 +450,6 @@
             const video = document.getElementsByClassName('input_video')[0];
             const canvas = document.getElementById('camera-preview');
             const ctx = canvas.getContext('2d');
-            const statusDiv = document.getElementById('status');
             
             let frameCnt = 0;
             const hands = new Hands({locateFile: (file) => `https://cdn.jsdelivr.net/npm/@mediapipe/hands/${file}`});
@@ -476,28 +470,19 @@
                     const avgDist = openDist / 4;
                     const pinchDist = Math.hypot(lm[4].x-lm[8].x, lm[4].y-lm[8].y);
 
-                    let spinLabel = "";
-                    if (handX > 0.5 + CONFIG.spinDeadzone) spinLabel = " ⬅️ Quay liên tục";
-                    else if (handX < 0.5 - CONFIG.spinDeadzone) spinLabel = " ➡️ Quay liên tục";
-
                     if (avgDist < 0.25) { 
                         state = 'TREE'; 
-                        statusDiv.innerText = "✊ Thu Cây Thông" + spinLabel; statusDiv.style.color = "#FFD700";
                     } else if (isThreeFingersRaised(lm)) {
                         state = 'ILOVEU';
-                        statusDiv.innerText = "🤟 I LOVE YOU" + spinLabel; statusDiv.style.color = "#FF69B4";
                     } else if (pinchDist < 0.05) {
                         state = 'PHOTO';
-                        statusDiv.innerText = "👌 Xem Ảnh"; statusDiv.style.color = "#00FFFF";
                     } else {
                         state = 'EXPLODE'; 
-                        statusDiv.innerText = "🖐 Bung Quà & Ảnh" + spinLabel; statusDiv.style.color = "#FFA500";
                     }
                 } else {
                     hasHand = false;
                     handX = 0.5;
                     state = 'TREE'; 
-                    statusDiv.innerText = "🎄 Giang Sinh An Lanh 🎄"; statusDiv.style.color = "#FFF";
                 }
             });
 
